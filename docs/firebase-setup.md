@@ -16,7 +16,7 @@ One-time setup by the administrator. Nothing here needs a PIN in the repo, an en
    Wait a minute for it to propagate.
 7. **Create a Member** (repeat per Member; each PIN must be unique):
    `cd functions && node scripts/seed-member.mjs --project <project-id> --member ../content/members/member.example.json`
-   The `avatar` field is a path to an image file (jpeg, png or webp, at most 300 KB, relative to the Member file, e.g. `avatars/member-avatar.example.png`); the script inlines it.
+   The `avatar` field is optional (leave it empty to skip; the card then shows a placeholder). When set, it is a path to an image file (jpeg, png or webp, at most 300 KB, relative to the Member file, e.g. `avatars/member-avatar.example.png`); the script inlines it.
    The Member file also needs a `scan` object (`memberNumber`, `homeStation`, `tier`, `issuedAt`, `validUntil`, `confirmedAt`): the script writes it, with the Member's `fullName`, `label` and `birthDate`, to the public Scan record `scans/{scanId}` shown on the Scan page, and stores the `scanId` on the Member. The id is kept across re-runs, so existing QR codes keep working.
    The script asks for the 4-digit PIN at a hidden prompt and stores only its HMAC.
    To change a Member's PIN or data, re-run it with `--uid <uid>` (printed on creation).

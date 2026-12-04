@@ -23,8 +23,8 @@ if (!args.project || !args.member) {
   process.exit(1);
 }
 
-// "avatar" in the Member file is the path of an image file (relative to the Member
-// file); it is stored inline in the Member document as a data URL. A Firestore
+// "avatar" in the Member file is the optional path of an image file (relative to the Member
+// file; leave it empty to skip); it is stored inline in the Member document as a data URL. A Firestore
 // document is limited to 1 MiB, so the image is capped well below that.
 const MAX_AVATAR_BYTES = 300 * 1024;
 const MAGIC = {
@@ -47,10 +47,12 @@ function avatarDataUrl(file, baseDir) {
 }
 
 const member = JSON.parse(readFileSync(args.member, 'utf8'));
-for (const f of ['fullName', 'birthDate', 'avatar', 'updatedAt', 'label']) {
+for (const f of ['fullName', 'birthDate', 'updatedAt', 'label']) {
   if (typeof member[f] !== 'string' || !member[f]) throw new Error(`Member file is missing "${f}"`);
 }
-member.avatar = avatarDataUrl(member.avatar, dirname(resolve(args.member)));
+// "avatar" is optional: empty or absent stores "" and the card shows a placeholder.
+if (member.avatar !== undefined && typeof member.avatar !== 'string') throw new Error('"avatar" must be a string');
+member.avatar = member.avatar ? avatarDataUrl(member.avatar, dirname(resolve(args.member))) : '';
 
 // "scan" holds the extra fields of the public Scan record. That record is
 // readable by anyone who scans the QR code, so it copies only fullName, label

@@ -235,6 +235,17 @@ body:has(.card-screen) {
   display: block;
   object-fit: cover;
 }
+/* No photo: keep the block's space (it sets the card height) but draw nothing. */
+.avatar-empty {
+  visibility: hidden;
+}
+/* No photo: the fields move to the left; the hidden block moves right and still sets the height. */
+.card-body-no-avatar {
+  grid-template-columns: 242fr 216fr;
+}
+.card-body-no-avatar .avatar {
+  order: 1;
+}
 .card-fields {
   margin: 0;
   padding-top: calc(var(--u) * 1.4);
