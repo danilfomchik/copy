@@ -5,7 +5,7 @@ import { SCAN_ID } from '../qr-message';
 export interface Member {
   fullName: string;
   birthDate: string;
-  /** Inline image as a data URL (jpeg, png or webp); the admin supplies a file, see seed-member.mjs. */
+  /** Inline image as a data URL (jpeg, png or webp), or "" when the Member has none; see seed-member.mjs. */
   avatar: string;
   /** Free text shown in the card ribbon, e.g. "08.10.2026 • Документ оновлено о 09:10". */
   updatedAt: string;
@@ -25,7 +25,7 @@ export function parseMember(data: unknown): Member {
     if (typeof d[f] !== 'string') throw new Error(`Member field missing: ${f}`);
     out[f] = d[f] as string;
   }
-  if (!AVATAR.test(out.avatar)) throw new Error('Member field invalid: avatar');
+  if (out.avatar !== '' && !AVATAR.test(out.avatar)) throw new Error('Member field invalid: avatar');
   if (typeof d.scanId === 'string' && SCAN_ID.test(d.scanId)) out.scanId = d.scanId;
   return out;
 }
